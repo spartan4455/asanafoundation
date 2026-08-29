@@ -20,7 +20,40 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+    if (!formData.name || !formData.email || !formData.phone || !formData.message) {
+    toast({
+      title: "Missing Information",
+      description: "Please fill in all required fields.",
+      variant: "destructive",
+    });
+    return;
+  }
+
+  const whatsappMessage = `
+  NEW CONTACT MESSAGE
+Hello, I have a message for you.
+ *CONTACT DETAILS*
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email}
+
+*MESSAGE*
+${formData.message}
+Thank you.
+  `.trim();
+
+  // WhatsApp number: +233 24 260 0143
+  const whatsappNumber = "233242600143";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
+  window.open(whatsappUrl, "_blank");
+  toast({
+    title: "Message Ready",
+    description:
+      "WhatsApp has been opened. Please press Send to submit your message.",
+  });
+
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Missing Information",
@@ -47,7 +80,7 @@ const Contact = () => {
     {
       icon: Phone,
       title: "Phone",
-      content: "+233 (0) 242 600 143",
+      content: "+233 (0) 544 586 763",
       link: "tel:+233242600143",
     },
     {
@@ -181,32 +214,55 @@ const Contact = () => {
                       </div>
 
                       <div>
-                        <Label htmlFor="phone" className="font-heading text-base">
-                          Phone Number
-                        </Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="mt-2 font-body"
-                          placeholder="024 XXX XXXX"
-                        />
-                      </div>
+                      <Label htmlFor="phone" className="font-heading text-base">
+                        Phone Number
+                      </Label>
+
+                      <Input
+                        id="phone"
+                        type="tel"
+                        inputMode="numeric"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                          })
+                        }
+                        className="mt-2 font-body"
+                        placeholder="024 XXX XXXX"
+                      />
+                    </div>
                     </div>
 
                     <div>
                       <Label htmlFor="email" className="font-heading text-base">
                         Email Address *
                       </Label>
+
                       <Input
                         id="email"
                         type="email"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            email: e.target.value,
+                          })
+                        }
                         className="mt-2 font-body"
                         placeholder="youremail@example.com"
+                        required
+                        pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                        title="Please enter a valid email address"
                       />
+
+                      {formData.email &&
+                        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) && (
+                          <p className="mt-1 text-sm text-red-500">
+                            Please enter a valid email address.
+                          </p>
+                        )}
                     </div>
 
                     <div>
@@ -221,10 +277,15 @@ const Contact = () => {
                         placeholder="Tell us how we can help..."
                       />
                     </div>
-
-                    <Button type="submit" variant="hero" size="lg" className="w-full text-lg py-6">
-                      Send Message
-                    </Button>
+                          <Button
+                            type="submit"
+                            variant="hero"
+                            size="lg"
+                            className="w-full text-lg py-6"
+                          >
+                            Send Message
+                          </Button>
+                    
                   </form>
                 </CardContent>
               </Card>

@@ -59,7 +59,7 @@ const Home = () => {
             Put Smile on Their Face
           </h1>
           <p className="font-body text-xl md:text-2xl mb-8 max-w-2xl mx-auto animate-fade-in opacity-90">
-            Join us in transforming the lives of orphans and vulnerable children through love, care, and compassion.
+            Join us in transforming the lives of vulnerable children through love, care, and compassion.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
             <Button variant="hero" size="lg" asChild>

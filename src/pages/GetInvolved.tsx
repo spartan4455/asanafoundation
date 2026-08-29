@@ -23,6 +23,30 @@ const GetInvolved = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    const message = `
+*NEW APPLICATION SUBMISSION*
+
+Hello, I would like to submit an application.
+
+*APPLICATION DETAILS*
+━━━━━━━━━━━━━━━━━━━━
+
+*Full Name:* ${formData.name || "Not provided"}
+*Email Address:* ${formData.email || "Not provided"}
+*Phone Number:* ${formData.phone || "Not provided"}
+
+*Additional Information:*
+${formData.message || "Not provided"}
+
+━━━━━━━━━━━━━━━━━━━━
+Thank you.
+  `.trim();
+
+  const whatsappNumber = "233242600143";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappUrl, "_blank");
+
     if (!formData.name || !formData.email || !formData.phone) {
       toast({
         title: "Missing Information",
@@ -136,8 +160,14 @@ const GetInvolved = () => {
                       <Input
                         id="phone"
                         type="tel"
+                        inputMode="numeric"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value.replace(/\D/g, ""),
+                          })
+                        }
                         className="mt-2 font-body"
                         placeholder="0XX XXX XXXX"
                       />
@@ -152,10 +182,22 @@ const GetInvolved = () => {
                       id="email"
                       type="email"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          email: e.target.value,
+                        })
+                      }
                       className="mt-2 font-body"
                       placeholder="john@example.com"
+                      required
                     />
+                    {formData.email &&
+                      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) && (
+                        <p className="mt-1 text-sm text-red-500">
+                          Please enter a valid email address.
+                        </p>
+                      )}
                   </div>
 
                   <div>
@@ -206,7 +248,12 @@ const GetInvolved = () => {
                     />
                   </div>
 
-                  <Button type="submit" variant="hero" size="lg" className="w-full text-lg py-6">
+                  <Button
+                          type="submit"
+                          variant="hero"
+                          size="lg"
+                          className="w-full text-lg py-6"
+                        >
                     Submit Application
                   </Button>
                 </form>

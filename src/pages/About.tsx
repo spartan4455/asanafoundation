@@ -16,7 +16,7 @@ const About = () => {
               About Asana's Foundation
             </h1>
             <p className="font-body text-xl text-muted-foreground max-w-3xl mx-auto">
-              Dedicated to transforming lives and bringing hope to orphans and vulnerable children across our community.
+              Dedicated to transforming lives and bringing hope to vulnerable children across our community.
             </p>
           </div>
         </div>
@@ -102,8 +102,10 @@ const About = () => {
               <p>
                 Today, Asana's Foundation stands as a beacon of hope in our community, powered by the generosity of donors and the dedication of our volunteers. Every child we support is a testament to what we can achieve when we come together with compassion and purpose.
               </p>
-              <p className="font-semibold text-foreground">
+              <p>
                 We believe every child deserves love, care, dignity, and the opportunity to dream—regardless of their gender, race, religion, ethnicity, background, or where they come from. Together, we are working to make that belief a reality.
+              </p>
+              <p className="font-semibold text-foreground">
               </p>
             </div>
           </div>

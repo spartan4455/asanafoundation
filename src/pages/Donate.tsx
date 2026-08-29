@@ -54,7 +54,7 @@ const Donate = () => {
                         </p>
 
                         <p className="font-heading font-bold text-2xl md:text-4xl text-primary tracking-wide">
-                          233 544 586 763.
+                          233 544 586 763
                         </p>
                       </div>
 
