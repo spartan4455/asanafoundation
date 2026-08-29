@@ -33,7 +33,7 @@ const About = () => {
                 </div>
                 <h2 className="font-heading font-bold text-2xl mb-4 text-foreground">Our Mission</h2>
                 <p className="font-body text-muted-foreground">
-                  To provide comprehensive care, support, and opportunities for orphans and vulnerable children, ensuring they grow up in a loving, nurturing environment with access to education, healthcare, and basic necessities.
+                  To provide comprehensive care, support, and opportunities for vulnerable children, helping them grow in loving and nurturing environments with access to quality education, healthcare, and essential needs.
                 </p>
               </CardContent>
             </Card>
@@ -103,7 +103,7 @@ const About = () => {
                 Today, Asana's Foundation stands as a beacon of hope in our community, powered by the generosity of donors and the dedication of our volunteers. Every child we support is a testament to what we can achieve when we come together with compassion and purpose.
               </p>
               <p className="font-semibold text-foreground">
-                We believe that every child deserves love, care, and the opportunity to dream. Together, we're making that belief a reality.
+                We believe every child deserves love, care, dignity, and the opportunity to dream—regardless of their gender, race, religion, ethnicity, background, or where they come from. Together, we are working to make that belief a reality.
               </p>
             </div>
           </div>
