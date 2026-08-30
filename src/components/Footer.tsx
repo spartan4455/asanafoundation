@@ -26,7 +26,7 @@ const Footer = () => {
               </h3>
             </div>
             <p className="font-body text-sm text-primary-foreground/90 mb-4">
-              Putting smiles on the faces of orphans and vulnerable children
+              Putting smiles on the faces of vulnerable children
               through love, care, and support.
             </p>
             <div className="flex gap-3">
@@ -89,7 +89,8 @@ const Footer = () => {
             <ul className="space-y-3 font-body text-sm">
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-1 flex-shrink-0" />
-                <span>233 544 586 763</span>
+                <span>233 54 468 4526</span>
+                <span>233 24 260 0143</span>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="h-4 w-4 mt-1 flex-shrink-0" />
