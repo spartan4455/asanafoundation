@@ -97,7 +97,7 @@ const About = () => {
                 Asana's Foundation was born from a deep desire to make a tangible difference in the lives of vulnerable children. Our founder witnessed firsthand the struggles faced by orphans and children in need, and felt a calling to create a sanctuary of hope and opportunity.
               </p>
               <p>
-                What started as a small initiative to provide meals to a local orphanage has grown into a comprehensive program that touches the lives of hundreds of children. We've expanded our reach to include educational support, healthcare assistance, and shelter care.
+                What started as a small initiative to provide meals to the less privileged has grown into a comprehensive program that touches the lives of hundreds of children. We've expanded our reach to include educational support, healthcare assistance, and shelter care.
               </p>
               <p>
                 Today, Asana's Foundation stands as a beacon of hope in our community, powered by the generosity of donors and the dedication of our volunteers. Every child we support is a testament to what we can achieve when we come together with compassion and purpose.
