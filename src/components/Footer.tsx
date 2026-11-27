@@ -90,6 +90,7 @@ const Footer = () => {
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-1 flex-shrink-0" />
                 <span>233 54 468 4526</span>
+                <span> | </span>
                 <span>233 24 260 0143</span>
               </li>
               <li className="flex items-start gap-2">
