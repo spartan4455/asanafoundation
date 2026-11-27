@@ -92,7 +92,7 @@ const About = () => {
             <h2 className="font-heading font-bold text-4xl text-center mb-12 text-foreground">
               Our Story
             </h2>
-            <div className="font-body text-lg text-muted-foreground space-y-6">
+            <div className="font-body text-lg text-muted-foreground space-y-6 text-justify">
               <p>
                 Asana's Foundation was born from a deep desire to make a tangible difference in the lives of vulnerable children. Our founder witnessed firsthand the struggles faced by orphans and children in need, and felt a calling to create a sanctuary of hope and opportunity.
               </p>
