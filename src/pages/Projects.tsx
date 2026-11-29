@@ -28,7 +28,7 @@ import raf8 from "@/assets/RAF8.jpg";
 
 // Educational Donation images
 // IMPORTANT: These files are .JPG, not .jpg
-import ed1 from "@/assets/ED1.JPG";
+import ed1 from "@/assets/ED11.jpeg";
 import ed2 from "@/assets/ED2.JPG";
 import ed3 from "@/assets/ED3.JPG";
 import ed4 from "@/assets/ED4.JPG";
